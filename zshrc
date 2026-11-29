@@ -38,6 +38,7 @@ fi
 
 # Misc aliasese
 alias ls="ls --color -F"
+alias opus="claude --model opus --effort medium"
 
 # History
 HISTFILE=~/.zsh_history
