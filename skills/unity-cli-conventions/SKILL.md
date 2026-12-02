@@ -7,7 +7,7 @@ allowed-tools:
 
 # Unity CLI conventions
 
-Supplements the `unity-cli` skill with two rules for every automated `unity`
+Supplements the `unity-cli` skill with rules for every automated `unity`
 invocation. Where the two differ, follow these. For waiting on the Editor
 (`--until-ready`, exit codes) and how `--project-path` matches, see `unity-cli`.
 
@@ -32,3 +32,16 @@ with itself on whether `recompile` reads it.
 
 `unity commands --grep` cannot be pinned to one Editor. To search a project's
 Pipeline commands, use `unity command --query <term> --project-path "$P"`.
+
+## Codex: require escalation and `--wait`
+
+In Codex, run every `unity` invocation with
+`sandbox_permissions: "require_escalated"`. When opening Unity, use `--wait`
+and keep that CLI session running; otherwise the Editor may exit when the
+CLI command finishes. Use `--wait` instead of `--until-ready` (they conflict),
+then check readiness from a separate CLI call:
+
+```bash
+unity open "$P" --args -automated --wait
+unity status --until-ready --project-path "$P"
+```
