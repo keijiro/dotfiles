@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+# Install Unity skills into .claude/skills.
+unity skill install claude-code --local "$@"
+
+# Make .agents/skills a symlink to .claude/skills unless it already exists.
+if [ -e .agents/skills ] || [ -L .agents/skills ]; then
+    echo ".agents/skills already exists; skipping symlink."
+else
+    mkdir -p .agents
+    ln -s ../.claude/skills .agents/skills
+    echo "Created .agents/skills -> ../.claude/skills"
+fi

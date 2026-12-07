@@ -39,7 +39,6 @@ fi
 # Misc aliasese
 alias ls="ls --color -F"
 alias opus="claude --model opus --effort medium"
-alias install-unity-skills="unity skill install claude-code --local"
 
 # History
 HISTFILE=~/.zsh_history
