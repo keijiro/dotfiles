@@ -61,18 +61,21 @@ ui.close = function()
 end
 -- }}}
 
--- Quit nvim itself when the notes tab is closed with the close key {{{
+-- Quit the standalone launcher when its Notes session closes {{{
+if vim.g.notes_standalone ~= 1 then return end
+
 local notes = require("notes")
-local close_interactive = notes.close_interactive
-notes.close_interactive = function()
+local close_notes = notes.close
+notes.close = function()
+  if not notes.state.tab then return end
   local git = require("notes.git")
   local idle = false
   git._on_idle = function() idle = true end
-  close_interactive()
   if notes.is_open() then
-    -- Canceled at the save prompt
-    git._on_idle = nil
-    return
+    close_notes()
+  elseif notes.state.synced then
+    -- Closing the last Notes window already removed the tab.
+    git.sync_on_exit()
   end
   -- Wait for the async pull/push chain to finish before quitting
   vim.api.nvim_echo({ { "Notes: syncing..." } }, false, {})
